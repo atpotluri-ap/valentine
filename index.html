@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Be My Valentine?</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #ffe6f0;
+        }
+
+        h1 {
+            font-size: 40px;
+            color: #d63384;
+        }
+
+        .buttons {
+            margin-top: 50px;
+            position: relative;
+            height: 200px;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 15px 30px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            position: absolute;
+        }
+
+        #yes {
+            background-color: #28a745;
+            color: white;
+            left: 40%;
+        }
+
+        #no {
+            background-color: #dc3545;
+            color: white;
+            left: 55%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Will you be my Valentine Pankti? 💖</h1>
+
+    <div class="buttons">
+        <button id="yes" onclick="yesClicked()">YES 💕</button>
+        <button id="no" onmouseover="moveNo()">NO 😢</button>
+    </div>
+
+    <script>
+        function moveNo() {
+            const noBtn = document.getElementById("no");
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noBtn.style.left = randomX + "px";
+            noBtn.style.top = randomY + "px";
+        }
+
+        function yesClicked() {
+            document.body.innerHTML = `
+                <h1>YAY!!! 💕🥰</h1>
+                <p style="font-size:25px;">I knew you'd say yes 😘</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
